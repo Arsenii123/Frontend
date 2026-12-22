@@ -35,6 +35,9 @@ function serializeProductPayload(payload, { partial = false } = {}) {
   if (!partial || 'description' in payload) {
     result.description = String(payload.description ?? '').trim();
   }
+  if (!partial || 'image' in payload) {
+    result.image = payload.image ?? '';
+  }
   if (!partial || 'category' in payload) {
     result.category = payload.category;
   }

@@ -1,15 +1,17 @@
 import { CATEGORY_LABELS } from '../constants/products.js';
 import { BoxIcon, EditIcon, TrashIcon } from './Icons.jsx';
+import { Thumb } from './ImagePicker.jsx';
 
-const currencyFormatter = new Intl.NumberFormat('ru-RU', {
+const currencyFormatter = new Intl.NumberFormat('uk-UA', {
   style: 'currency',
-  currency: 'RUB',
+  currency: 'UAH',
+  currencyDisplay: 'narrowSymbol',
   minimumFractionDigits: 2,
 });
 
 function formatPrice(value) {
   const num = Number(value);
-  return Number.isFinite(num) ? currencyFormatter.format(num) : `${value} ₽`;
+  return Number.isFinite(num) ? currencyFormatter.format(num) : `${value} ₴`;
 }
 
 function formatDate(iso) {
@@ -80,13 +82,16 @@ export function ProductTable({
             {products.map((product) => (
               <tr key={product.id}>
                 <td>
-                  <div className="product-cell">
-                    <div className="product-name">{product.name}</div>
-                    <div className="product-meta">
-                      <span className="sku-badge">{product.sku}</span>
-                      {product.description && (
-                        <span className="product-desc">{product.description}</span>
-                      )}
+                  <div className="product-row">
+                    <Thumb blobName={product.image} />
+                    <div className="product-cell">
+                      <div className="product-name">{product.name}</div>
+                      <div className="product-meta">
+                        <span className="sku-badge">{product.sku}</span>
+                        {product.description && (
+                          <span className="product-desc">{product.description}</span>
+                        )}
+                      </div>
                     </div>
                   </div>
                 </td>

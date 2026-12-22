@@ -8,7 +8,9 @@ import { ProductFormModal } from './components/ProductFormModal.jsx';
 import { ProductTable } from './components/ProductTable.jsx';
 import { Toast } from './components/Toast.jsx';
 import { Toolbar } from './components/Toolbar.jsx';
+import { useHashRoute } from './hooks/useHashRoute.js';
 import { useProducts } from './hooks/useProducts.js';
+import { FileUploadPage } from './pages/FileUploadPage.jsx';
 
 export function App() {
   const {
@@ -35,6 +37,7 @@ export function App() {
   const [editingProduct, setEditingProduct] = useState(null);
   const [deletingProduct, setDeletingProduct] = useState(null);
   const [toast, setToast] = useState(null);
+  const route = useHashRoute();
 
   const showToast = useCallback((message, type = 'success') => {
     setToast({ message, type, id: Date.now() });
@@ -116,6 +119,15 @@ export function App() {
             </div>
           </div>
 
+          <nav className="main-nav" aria-label="Разделы">
+            <a href="#/" className={`nav-link ${route !== '/upload' ? 'is-active' : ''}`}>
+              Товары
+            </a>
+            <a href="#/upload" className={`nav-link ${route === '/upload' ? 'is-active' : ''}`}>
+              Файлы
+            </a>
+          </nav>
+
           <div className="topbar-right">
             <span
               className={`mode-badge ${isMockMode ? 'mode-mock' : 'mode-live'}`}
@@ -144,6 +156,11 @@ export function App() {
         </div>
       </header>
 
+      {route === '/upload' ? (
+        <main className="container">
+          <FileUploadPage onToast={showToast} />
+        </main>
+      ) : (
       <main className="container">
         <section className="stats-row" aria-label="Сводка">
           <div className="stat-card">
@@ -204,6 +221,7 @@ export function App() {
           onPageChange={(page) => updateFilter({ page })}
         />
       </main>
+      )}
 
       <ProductFormModal
         isOpen={formModalOpen}

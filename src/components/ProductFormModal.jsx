@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import { CATEGORIES } from '../constants/products.js';
 import { CloseIcon } from './Icons.jsx';
+import { ImagePicker } from './ImagePicker.jsx';
 
 const EMPTY_FORM = {
   name: '',
   sku: '',
   description: '',
+  image: '',
   category: CATEGORIES[0].value,
   price: '',
   stock: '0',
@@ -17,6 +19,7 @@ export function ProductFormModal({ isOpen, initialProduct, submitting, onClose, 
   const [form, setForm] = useState(EMPTY_FORM);
   const [fieldErrors, setFieldErrors] = useState({});
   const [formError, setFormError] = useState('');
+  const [imageBusy, setImageBusy] = useState(false);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -25,6 +28,7 @@ export function ProductFormModal({ isOpen, initialProduct, submitting, onClose, 
         name: initialProduct.name ?? '',
         sku: initialProduct.sku ?? '',
         description: initialProduct.description ?? '',
+        image: initialProduct.image ?? '',
         category: initialProduct.category ?? CATEGORIES[0].value,
         price: initialProduct.price ?? '',
         stock: String(initialProduct.stock ?? 0),
@@ -90,6 +94,7 @@ export function ProductFormModal({ isOpen, initialProduct, submitting, onClose, 
         name: form.name.trim(),
         sku: form.sku.trim().toUpperCase(),
         description: form.description.trim(),
+        image: form.image,
         category: form.category,
         price: form.price,
         stock: Number(form.stock),
@@ -193,7 +198,7 @@ export function ProductFormModal({ isOpen, initialProduct, submitting, onClose, 
 
               <div className="field">
                 <label htmlFor="prod-price">
-                  Цена, ₽ <span className="req">*</span>
+                  Цена, ₴ <span className="req">*</span>
                 </label>
                 <input
                   id="prod-price"
@@ -239,6 +244,16 @@ export function ProductFormModal({ isOpen, initialProduct, submitting, onClose, 
                 )}
               </div>
 
+              <ImagePicker
+                value={form.image}
+                onChange={(image) => updateField('image', image)}
+                onBusyChange={setImageBusy}
+                disabled={submitting}
+              />
+              {fieldErrors.image && (
+                <span className="field-error field-full">{fieldErrors.image}</span>
+              )}
+
               <div className="field field-full">
                 <label className="checkbox-row">
                   <input
@@ -261,7 +276,7 @@ export function ProductFormModal({ isOpen, initialProduct, submitting, onClose, 
             >
               Отмена
             </button>
-            <button type="submit" className="btn btn-primary" disabled={submitting}>
+            <button type="submit" className="btn btn-primary" disabled={submitting || imageBusy}>
               {submitting
                 ? 'Сохранение...'
                 : isEdit

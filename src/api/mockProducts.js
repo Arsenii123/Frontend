@@ -280,6 +280,7 @@ export const mockProductsApi = {
 
     const created = {
       id: nextId,
+      image: payload.image ?? '',
       name: String(payload.name).trim(),
       sku: String(payload.sku).trim().toUpperCase(),
       description: String(payload.description ?? '').trim(),
@@ -307,6 +308,7 @@ export const mockProductsApi = {
 
     const updated = {
       ...items[index],
+      image: payload.image ?? '',
       name: String(payload.name).trim(),
       sku: String(payload.sku).trim().toUpperCase(),
       description: String(payload.description ?? '').trim(),
